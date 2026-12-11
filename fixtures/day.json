@@ -1,0 +1,175 @@
+{
+  "catalog": {
+    "survey_contexts": [
+      {
+        "code": "CTX-17",
+        "building": "溪里资料棚",
+        "part": "lintel",
+        "phase": "recording",
+        "sheet": "T-17-2",
+        "district": "X-COUNTY",
+        "seen_day": 80
+      },
+      {
+        "code": "CTX-PAINT",
+        "building": "溪里资料棚",
+        "part": "lintel",
+        "phase": "finishing",
+        "sheet": "T-17-3",
+        "district": "X-COUNTY",
+        "seen_day": 80
+      }
+    ],
+    "source_lines": [
+      {
+        "code": "LINE-8",
+        "context": "CTX-17",
+        "locale": "zh",
+        "transcription": "梁端楔部留样记录",
+        "paragraph": 8,
+        "source_ref": "SURVEY-17",
+        "confirmed": 1,
+        "certainty": 0.95,
+        "context_seen": 1
+      },
+      {
+        "code": "LINE-PAINT",
+        "context": "CTX-PAINT",
+        "locale": "zh",
+        "transcription": "楔形漆点记载",
+        "paragraph": 14,
+        "source_ref": "SURVEY-17-P",
+        "confirmed": 1,
+        "certainty": 0.91,
+        "context_seen": 1
+      }
+    ],
+    "term_senses": [
+      {
+        "code": "SENSE-8",
+        "locale": "en",
+        "phrase": "wedge detail",
+        "source_line": "LINE-8",
+        "lexical_note": "structural survey note",
+        "canonical": "WEDGE_NOTE",
+        "domain_weight": 0.93,
+        "source_seen": 1
+      },
+      {
+        "code": "SENSE-8F",
+        "locale": "fr",
+        "phrase": "détail de cale",
+        "source_line": "LINE-8",
+        "lexical_note": "article du plan",
+        "canonical": "WEDGE_NOTE",
+        "domain_weight": 0.95,
+        "source_seen": 1
+      },
+      {
+        "code": "SENSE-PAINT",
+        "locale": "en",
+        "phrase": "wedge detail",
+        "source_line": "LINE-PAINT",
+        "lexical_note": "surface paint detail",
+        "canonical": "PAINT_PATCH",
+        "domain_weight": 0.94,
+        "source_seen": 1
+      },
+      {
+        "code": "SENSE-PAINT-F",
+        "locale": "fr",
+        "phrase": "détail en coin",
+        "source_line": "LINE-PAINT",
+        "lexical_note": "motif peint",
+        "canonical": "PAINT_PATCH",
+        "domain_weight": 0.9,
+        "source_seen": 1
+      }
+    ],
+    "translation_decisions": [
+      {
+        "code": "ALIGN-8",
+        "origin": "SENSE-8",
+        "destination": "SENSE-8F",
+        "judgement": "equivalent",
+        "origin_seen": 1,
+        "destination_seen": 1,
+        "reviewer": "木构调查编辑台",
+        "witness": "勘录 T-17-2 / 第 8 行"
+      }
+    ],
+    "citation_requests": [
+      {
+        "code": "R-FR",
+        "context": "CTX-17",
+        "term": "wedge detail",
+        "source_locale": "en",
+        "target_locale": "fr",
+        "decision": "ALIGN-8",
+        "decision_seen": 1,
+        "publication": "建筑调查第 2 册"
+      }
+    ]
+  },
+  "steps": [
+    [
+      "登记勘录部位与工序范围",
+      "compatible-survey-context",
+      "viewer",
+      {
+        "code": "CTX-17",
+        "part": "lintel",
+        "phase": "recording"
+      },
+      {
+        "match": true
+      }
+    ],
+    [
+      "编辑查看英法译名裁决",
+      "check-rendering-decision",
+      "viewer",
+      {
+        "code": "ALIGN-8"
+      },
+      {
+        "status": "equivalent"
+      }
+    ],
+    [
+      "公报引用当前法语术语",
+      "resolve-report-citation",
+      "viewer",
+      {
+        "code": "R-FR"
+      },
+      {
+        "status": "ready_to_cite"
+      }
+    ],
+    [
+      "勘录组撤回含误记的勘录行",
+      "withdraw-survey-line",
+      "admin",
+      {
+        "code": "LINE-8",
+        "if_revision": 1
+      },
+      {
+        "withdrawn": 1
+      }
+    ],
+    [
+      "旧引用回到编辑待证",
+      "resolve-report-citation",
+      "viewer",
+      {
+        "code": "R-FR"
+      },
+      {
+        "status": "refer_editor",
+        "rendering": null
+      }
+    ]
+  ]
+}
