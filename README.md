@@ -33,4 +33,15 @@ curl http://127.0.0.1:19907/health
 
 `fixtures/day.json` 包含虚构业务样例、操作和预期响应。第二次运行 `seed` 保留在线修订。`demo` 使用独立临时数据库并逐步输出 JSON。
 
+## 梁端勘录校勘子系统
+
+同一整理室的“梁端勘录原文登记”另设 64 行法文底稿（首行即手稿旧拼 `clef` 与现行词典拼 `clé`），每行一个词号，逐行完成试改再还原，并收齐甲（手稿编目员照录 `clef`）、乙（法文编辑照今拼 `clé`）两份署名校样。整理室检索系统按固定规则定一份正读；任一种拼法都查回同一词号与同一正读，按原行号翻校记可见两人的署名、原拼与采用结果。晚到撤签按撤签记录号幂等：正读校者撤签而另一份仍签名时由其接作正读且校记保留“曾采用后撤签”；同一份撤签重试不重复记撤签；两人都撤签则回到核读底稿拼法并撤回原文核读，该行不再作为查词凭据。
+
+```sh
+python3 -m app collate          # 复现 64 行性能口径与撤签接续/双撤全流程
+python3 -m unittest tests.test_collation_room -v
+```
+
+命令、表结构与状态机见 [docs/collation.md](docs/collation.md)（`domain/collation.py`，别名入口 `domain/liangduan.py`，迁移 `domain/migrations/05_collation.sql`）。
+
 容器包含 API、HTTP 网关、后台检查、SQLite 一致性备份与审计处理。默认数据库为 `data/service.sqlite3`。本地操作与容器的配置方法见 [运行手册](docs/operating.md)。项目采用 [MIT License](LICENSE)。

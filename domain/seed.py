@@ -4,6 +4,7 @@ from pathlib import Path
 
 from domain.commands import OPERATIONS
 from domain import survey_contexts, source_lines, term_senses, translation_decisions, citation_requests
+from domain import collation
 from runtime.errors import BusinessError
 
 DAY = Path(__file__).resolve().parents[1] / "fixtures" / "day.json"
@@ -17,6 +18,8 @@ def seed(conn):
     catalog = sample()['catalog']
     existing = conn.execute("SELECT value FROM service_metadata WHERE name='demo_catalog'").fetchone()
     result = {name: len(records) for name, records in catalog.items()}
+    # 梁端勘录 64 行目录自带幂等守卫；第二次 seed 保留在线撤签等修订。
+    result.update(collation.seed_catalog(conn))
     if existing is not None:
         return result
     for body in catalog['survey_contexts']:
